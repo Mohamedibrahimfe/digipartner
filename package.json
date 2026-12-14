@@ -1,0 +1,25 @@
+{
+  "name": "workspace",
+  "version": "0.0.0",
+  "license": "MIT",
+  "private": true,
+  "workspaces": [
+    "artifacts/algoriza-clone",
+    "artifacts/api-server",
+    "lib/api-client-react",
+    "lib/api-zod",
+    "lib/db"
+  ],
+  "scripts": {
+    "dev":"npm run dev --workspaces --if-present",
+    "build": "npm run typecheck && npm run build --workspaces --if-present",
+    "typecheck:libs": "tsc --build",
+    "typecheck": "npm run typecheck:libs && npm run typecheck --workspaces --if-present",
+    "dev:web": "npm run dev --workspace @workspace/algoriza-clone",
+    "dev:api": "npm run dev --workspace @workspace/api-server"
+  },
+  "devDependencies": {
+    "typescript": "~5.9.2",
+    "prettier": "^3.8.1"
+  }
+}

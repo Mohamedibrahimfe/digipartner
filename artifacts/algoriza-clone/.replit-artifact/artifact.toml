@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "Algoriza Clone"
+version = "1.0.0"
+id = "artifacts/algoriza-clone"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 22079
+
+[services.development]
+run = "pnpm --filter @workspace/algoriza-clone run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/algoriza-clone", "run", "build" ]
+publicDir = "artifacts/algoriza-clone/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "22079"
+BASE_PATH = "/"

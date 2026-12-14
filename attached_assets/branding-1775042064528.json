@@ -1,0 +1,148 @@
+{
+  "colorScheme": "dark",
+  "fonts": [
+    {
+      "family": "Arial",
+      "role": "body"
+    },
+    {
+      "family": "Roboto",
+      "role": "body"
+    }
+  ],
+  "colors": {
+    "primary": "#DC2828",
+    "secondary": "#F24B26",
+    "accent": "#635D6F",
+    "background": "#161519",
+    "textPrimary": "#161519",
+    "link": "#635D6F"
+  },
+  "typography": {
+    "fontFamilies": {
+      "primary": "Arial",
+      "heading": "Arial"
+    },
+    "fontStacks": {
+      "heading": [
+        "DM Sans",
+        "sans-serif"
+      ],
+      "body": [
+        "-apple-system",
+        "BlinkMacSystemFont",
+        "Segoe UI",
+        "Roboto",
+        "Helvetica",
+        "Arial",
+        "sans-serif",
+        "Apple Color Emoji",
+        "Segoe UI Emoji",
+        "Segoe UI Symbol"
+      ],
+      "paragraph": [
+        "-apple-system",
+        "BlinkMacSystemFont",
+        "Segoe UI",
+        "Roboto",
+        "Helvetica",
+        "Arial",
+        "sans-serif",
+        "Apple Color Emoji",
+        "Segoe UI Emoji",
+        "Segoe UI Symbol"
+      ]
+    },
+    "fontSizes": {
+      "h1": "115.2px",
+      "h2": "70.08px",
+      "body": "16.4px"
+    }
+  },
+  "spacing": {
+    "baseUnit": 4,
+    "borderRadius": "6px"
+  },
+  "components": {
+    "buttonPrimary": {
+      "background": "#36343B",
+      "textColor": "#FFFFFF",
+      "borderRadius": "5.6px",
+      "borderRadiusCorners": {
+        "topLeft": "5.6px",
+        "topRight": "5.6px",
+        "bottomRight": "5.6px",
+        "bottomLeft": "5.6px"
+      },
+      "shadow": "none"
+    },
+    "buttonSecondary": {
+      "background": "#111013",
+      "textColor": "#FFFFFF",
+      "borderRadius": "5.6px",
+      "borderRadiusCorners": {
+        "topLeft": "5.6px",
+        "topRight": "5.6px",
+        "bottomRight": "5.6px",
+        "bottomLeft": "5.6px"
+      },
+      "shadow": "none"
+    }
+  },
+  "images": {
+    "logo": "NextVibe",
+    "favicon": "/favicon.svg",
+    "ogImage": "",
+    "logoHref": "/",
+    "logoAlt": "NextVibe"
+  },
+  "__llm_logo_reasoning": {
+    "selectedIndex": 0,
+    "reasoning": "Selected #0 because it matches the brand name 'Algoriza', is located in the header, and links to the homepage, which are strong indicators of the primary brand logo.",
+    "confidence": 0.9,
+    "source": "llm"
+  },
+  "__llm_button_reasoning": {
+    "primary": {
+      "index": 0,
+      "text": "Contact us",
+      "reasoning": "Button #0 ('Contact us') is likely the primary CTA due to its action-oriented text and prominence. It shares a neutral color group with Button #1 but has a more complete call-to-action text."
+    },
+    "secondary": {
+      "index": 2,
+      "text": "1",
+      "reasoning": "Button #2 ('1') is selected as secondary due to its different color group (#111013) and less prominent role as a pagination button."
+    },
+    "confidence": 0.9
+  },
+  "personality": {
+    "tone": "professional",
+    "energy": "medium",
+    "targetAudience": "businesses seeking digital solutions"
+  },
+  "designSystem": {
+    "framework": "custom",
+    "componentLibrary": ""
+  },
+  "confidence": {
+    "buttons": 0.9,
+    "colors": 0.9,
+    "overall": 0.9
+  },
+  "__llm_metadata": {
+    "logoSelection": {
+      "llmCalled": true,
+      "llmSucceeded": true,
+      "finalSource": "llm",
+      "rawLogoSelection": {
+        "selectedLogoIndex": 0,
+        "selectedLogoReasoning": "Selected #0 because it matches the brand name 'Algoriza', is located in the header, and links to the homepage, which are strong indicators of the primary brand logo.",
+        "confidence": 0.9
+      }
+    },
+    "buttonClassification": {
+      "llmCalled": true,
+      "llmSucceeded": true
+    }
+  }
+}

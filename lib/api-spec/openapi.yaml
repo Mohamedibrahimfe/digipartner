@@ -1,0 +1,143 @@
+openapi: 3.1.0
+info:
+  # Do not change the title, if the title changes, the import paths will be broken
+  title: Api
+  version: 0.1.0
+  description: API specification
+servers:
+  - url: /api
+    description: Base API path
+tags:
+  - name: health
+    description: Health operations
+  - name: service-requests
+    description: Service request operations
+paths:
+  /healthz:
+    get:
+      operationId: healthCheck
+      tags: [health]
+      summary: Health check
+      description: Returns server health status
+      responses:
+        "200":
+          description: Healthy
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthStatus"
+  /service-requests:
+    post:
+      operationId: createServiceRequest
+      tags: [service-requests]
+      summary: Create a service request
+      description: Submits a new service request from the website
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateServiceRequestRequest"
+      responses:
+        "201":
+          description: Service request created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ServiceRequest"
+        "400":
+          description: Invalid request body
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+components:
+  schemas:
+    HealthStatus:
+      type: object
+      properties:
+        status:
+          type: string
+      required:
+        - status
+    CreateServiceRequestRequest:
+      type: object
+      properties:
+        fullName:
+          type: string
+          minLength: 2
+        email:
+          type: string
+          format: email
+        phone:
+          type: string
+        companyName:
+          type: string
+        serviceType:
+          type: string
+          enum: [web-application, company-website, custom-software, code-review-ai, other]
+        budget:
+          type: string
+          enum: [under-5k, 5k-15k, 15k-30k, 30k-50k, 50k-plus]
+        timeline:
+          type: string
+          enum: [asap, 1-2-months, 3-6-months, 6-plus-months]
+        description:
+          type: string
+          minLength: 10
+        referralSource:
+          type: string
+          enum: [google, social-media, referral, other]
+      required:
+        - fullName
+        - email
+        - serviceType
+        - budget
+        - timeline
+        - description
+    ServiceRequest:
+      type: object
+      properties:
+        id:
+          type: number
+        fullName:
+          type: string
+        email:
+          type: string
+        phone:
+          type: string
+        companyName:
+          type: string
+        serviceType:
+          type: string
+        budget:
+          type: string
+        timeline:
+          type: string
+        description:
+          type: string
+        referralSource:
+          type: string
+        status:
+          type: string
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+      required:
+        - id
+        - fullName
+        - email
+        - serviceType
+        - budget
+        - timeline
+        - description
+        - status
+    Error:
+      type: object
+      properties:
+        error:
+          type: string
+
